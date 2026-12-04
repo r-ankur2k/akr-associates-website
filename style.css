@@ -292,3 +292,169 @@ header .brand small {
     justify-self: center;
   }
 }
+
+/* Keep each section at least as tall as the unobstructed viewport. */
+html {
+  --site-header-height: 84px;
+  --site-dock-height: 0px;
+  scroll-padding-block: var(--site-header-height) var(--site-dock-height);
+}
+
+main > section {
+  min-block-size: calc(100svh - var(--site-header-height) - var(--site-dock-height));
+  align-content: center;
+  scroll-margin-top: 0;
+  scroll-snap-align: start;
+}
+
+footer {
+  scroll-snap-align: end;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+
+  main > section.panel-in-view:not(#home) > * {
+    animation: panel-enter 420ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+}
+
+@media (min-width: 881px) and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
+
+  main > section {
+    scroll-snap-stop: always;
+  }
+}
+
+@keyframes panel-enter {
+  from { opacity: .88; translate: 0 9px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+main > section .section,
+main > section.section {
+  padding-block: clamp(2.5rem, 5svh, 5rem);
+}
+
+main .section h2 {
+  font-size: clamp(2.25rem, 4.1vw, 4.25rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+main .eyebrow {
+  margin-bottom: 0.875rem;
+  letter-spacing: .13em;
+}
+
+main .section p:not(.eyebrow) {
+  line-height: 1.68;
+}
+
+main .section summary {
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  padding-block: .85rem;
+}
+
+.client-list li,
+#chamber .team-directory li {
+  padding-block: .75rem;
+}
+
+#home .heroGrid {
+  animation: none;
+}
+
+@media (min-width: 881px) and (pointer: fine) {
+  html.panel-wheel {
+    scroll-snap-type: none;
+  }
+}
+
+#chamber .team-directory {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: clamp(12px, 2vw, 28px);
+}
+#chamber .team-directory li { border-top: 0; }
+.team-portrait {
+  position: relative;
+  width: min(100%, 10rem);
+  aspect-ratio: 4 / 5;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  border: 1px solid #ad9267;
+  border-radius: 50% 50% 0 0 / 36% 36% 0 0;
+  background: radial-gradient(ellipse at 45% 35%, #fbf3e5, #d9c4a6);
+  box-shadow: inset 0 0 0 5px #f6ebd9;
+}
+.team-portrait::before, .team-portrait::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(120deg, #bd9f73, #97794f);
+}
+.team-portrait::before { top: 26%; width: 32%; height: 30%; border-radius: 48%; }
+.team-portrait::after { bottom: 4%; width: 75%; height: 38%; border-radius: 50% 50% 2px 2px; }
+@media (max-width: 640px) {
+  #chamber .team-directory { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 3px;
+  background: #ad8950;
+  transform-origin: left;
+  transform: scaleX(var(--reading-progress, 0));
+  pointer-events: none;
+}
+
+header nav a[aria-current="location"] {
+  text-decoration: underline;
+  text-decoration-color: #ad8950;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+@media (min-width: 881px) {
+  #practice .practice-accordion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+    border-top: 0;
+  }
+  #practice details:nth-child(-n+2) { border-top: 1px solid var(--line); }
+  #practice summary { min-height: 4rem; }
+  #chamber .team-directory { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #about .profile-layout {
+    grid-template-columns: minmax(220px, 330px) minmax(0, 38rem);
+    justify-content: center;
+    column-gap: clamp(3rem, 8vw, 9rem);
+    row-gap: 1.75rem;
+    padding-block: clamp(3.5rem, 8vh, 7rem);
+  }
+}
+
+#email-form { border-top: 3px solid #ad8950; }
+.email-direct { display: grid; justify-items: start; gap: .6rem; margin-top: 1.6rem; }
+.email-direct a { overflow-wrap: anywhere; }
+#copy-email { background: transparent; border: 1px solid var(--line); padding: .55rem .9rem; color: var(--green); }
+#copy-status, .draft-note { font-size: .875rem; }
+.draft-note { margin: .5rem 0 0; }
+@media (min-width: 741px) {
+  .enquiry-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: end; }
+}
+
+@media (max-width: 880px), (pointer: coarse), (hover: none) {
+  html { scroll-snap-type: none; scroll-behavior: auto; }
+  main > section { min-block-size: auto; scroll-snap-align: none; scroll-snap-stop: normal; }
+  main > section.panel-in-view:not(#home) > * { animation: none; }
+}
